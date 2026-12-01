@@ -5,6 +5,7 @@ import { loadFont as loadHand } from "@remotion/google-fonts/GochiHand";
 import { loadFont as loadScript } from "@remotion/google-fonts/GreatVibes";
 import { loadFont as loadDevanagari } from "@remotion/google-fonts/TiroDevanagariHindi";
 import "../app/globals.css";
+import { CARD_PAGES } from "./Card";
 import { Invitation, type InvitationProps } from "./Invitation";
 import { OgCard } from "./OgCard";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./schedule";
@@ -49,6 +50,19 @@ export function RemotionRoot() {
         defaultProps={{ audio: process.env.REMOTION_FILM_AUDIO || null }}
       />
       <Still id="OgCard" component={OgStill} width={1200} height={630} />
+      {CARD_PAGES.map((CardPage, index) => (
+        <Still
+          key={index}
+          id={`Card${index + 1}`}
+          component={() => (
+            <WithFonts>
+              <CardPage />
+            </WithFonts>
+          )}
+          width={WIDTH}
+          height={HEIGHT}
+        />
+      ))}
     </>
   );
 }

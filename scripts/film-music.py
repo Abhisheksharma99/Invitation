@@ -1,9 +1,12 @@
-"""Composes the film's soundtrack: public/audio/film.wav (then ffmpeg makes the mp3).
+"""Composes the film's soundtrack and writes public/audio/film.mp3 (needs ffmpeg).
 
 An original 60-second piece, synthesised from scratch so there is nothing to
 license: a tanpura drone, two shehnai-like reeds playing a melody in Raga
 Bhupali, and a keherwa rhythm with manjira. Run:  python3 scripts/film-music.py
 """
+import os
+import re
+import subprocess
 import wave
 import numpy as np
 
@@ -158,6 +161,14 @@ def room(x, seed):
     return wet / np.max(np.abs(wet))
 
 
+# the piece follows the film: a quiet invocation, building to the varmala and
+# fireworks (22 to 29 s), easing through the days, and settling for the closing
+arc = lambda *points: np.interp(t, *zip(*points))
+drums = arc((5, 0.35), (13, 0.6), (22, 1.0), (29, 1.0), (33, 0.7), (52, 0.75), (56, 0.45), (60, 0.3))
+reeds = arc((0, 0.7), (13, 0.8), (22, 1.0), (29, 1.0), (33, 0.85), (52, 0.85), (60, 0.7))
+low, high, left, right = (x * drums for x in (low, high, left, right))
+lead, second = lead * reeds, second * reeds
+
 dry_l = 0.30 * lead + 0.10 * second + 0.20 * drone + 0.55 * low + 0.22 * high + 0.05 * left
 dry_r = 0.30 * lead + 0.16 * second + 0.20 * drone + 0.55 * low + 0.22 * high + 0.05 * right
 melodic = 0.30 * lead + 0.13 * second + 0.1 * drone + 0.08 * high
@@ -166,11 +177,23 @@ out = np.stack([dry_l + 0.35 * room(melodic, 1), dry_r + 0.35 * room(melodic, 2)
 fade = int(0.4 * SR)
 out[:fade] *= np.linspace(0, 1, fade)[:, None]
 out[-fade:] *= np.linspace(1, 0, fade)[:, None]
-out = np.tanh(out / np.max(np.abs(out)) * 1.25) / np.tanh(1.25) * 0.89
+out *= 0.89 / np.max(np.abs(out))
 
-with wave.open("public/audio/film.wav", "wb") as f:
+WAV, MP3 = "public/audio/film.wav", "public/audio/film.mp3"
+with wave.open(WAV, "wb") as f:
     f.setnchannels(2)
     f.setsampwidth(2)
     f.setframerate(SR)
     f.writeframes((out * 32767).astype("<i2").tobytes())
-print("wrote public/audio/film.wav", f"peak {np.max(np.abs(out)):.2f}", f"rms {np.sqrt(np.mean(out**2)):.3f}")
+
+# to the loudness phones expect of a video (-16 LUFS), by one fixed gain so the rise and fall survive
+LOUDNESS = -16.0
+report = subprocess.run(["ffmpeg", "-hide_banner", "-i", WAV, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+measured = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+gain = LOUDNESS - measured
+subprocess.run(
+    ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", WAV, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false", "-b:a", "160k", MP3],
+    check=True,
+)
+os.remove(WAV)
+print(f"wrote {MP3}: {measured:.1f} LUFS brought to {LOUDNESS:.0f} LUFS ({gain:+.1f} dB)")

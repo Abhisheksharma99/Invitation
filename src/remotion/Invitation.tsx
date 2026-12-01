@@ -1,5 +1,6 @@
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Series, interpolate, staticFile, useVideoConfig } from "remotion";
+import type { ReactNode } from "react";
+import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ClosingScene, HostsScene, InvocationScene, MeetingScene, MomentScene, VenueScene } from "./scenes";
 import { Ground } from "./parts";
 import { FILM, FPS } from "./schedule";
@@ -26,33 +27,45 @@ function Soundtrack({ src }: { src: string }) {
   );
 }
 
+/** Seconds over which each scene dissolves into the next. */
+const DISSOLVE = 0.6;
+
+/** A scene that fades in over the one before it, and stays on past its own length to fade out under the next. */
+function Dissolve({ length, first, last, children }: { length: number; first: boolean; last: boolean; children: ReactNode }) {
+  const frame = useCurrentFrame();
+  const fade = frames(DISSOLVE);
+  const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const arriving = first ? 1 : interpolate(frame, [0, fade], [0, 1], clamp);
+  const leaving = last ? 1 : interpolate(frame, [length, length + fade], [1, 0], clamp);
+  return <AbsoluteFill style={{ opacity: Math.min(arriving, leaving) }}>{children}</AbsoluteFill>;
+}
+
+const SCENES = [
+  { seconds: FILM.invocation.seconds, scene: <InvocationScene /> },
+  { seconds: FILM.hosts.seconds, scene: <HostsScene /> },
+  { seconds: FILM.meeting.seconds, scene: <MeetingScene /> },
+  ...FILM.moments.map((moment, index) => ({ seconds: moment.seconds, scene: <MomentScene index={index} /> })),
+  { seconds: FILM.venue.seconds, scene: <VenueScene /> },
+  { seconds: FILM.closing.seconds, scene: <ClosingScene /> },
+];
+
 /** The invitation as a sixty-second film: nine scenes over one continuous ground. */
 export function Invitation({ audio }: InvitationProps) {
   return (
     <AbsoluteFill className="film font-serif font-medium text-ivory">
       <Ground />
-      <Series>
-        <Series.Sequence durationInFrames={frames(FILM.invocation.seconds)}>
-          <InvocationScene />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={frames(FILM.hosts.seconds)}>
-          <HostsScene />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={frames(FILM.meeting.seconds)}>
-          <MeetingScene />
-        </Series.Sequence>
-        {FILM.moments.map((moment, index) => (
-          <Series.Sequence key={index} durationInFrames={frames(moment.seconds)}>
-            <MomentScene index={index} />
-          </Series.Sequence>
-        ))}
-        <Series.Sequence durationInFrames={frames(FILM.venue.seconds)}>
-          <VenueScene />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={frames(FILM.closing.seconds)}>
-          <ClosingScene />
-        </Series.Sequence>
-      </Series>
+      {SCENES.map(({ seconds, scene }, index) => {
+        const from = frames(SCENES.slice(0, index).reduce((sum, earlier) => sum + earlier.seconds, 0));
+        const length = frames(seconds);
+        const last = index === SCENES.length - 1;
+        return (
+          <Sequence key={index} from={from} durationInFrames={last ? length : length + frames(DISSOLVE)}>
+            <Dissolve length={length} first={index === 0} last={last}>
+              {scene}
+            </Dissolve>
+          </Sequence>
+        );
+      })}
       {audio && <Soundtrack src={audio} />}
     </AbsoluteFill>
   );

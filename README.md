@@ -48,6 +48,17 @@ npm run film:studio   # preview
 npm run film:render   # writes out/abhishek-weds-shweta.mp4 (run after `npm run build`, which empties out/);
                       # copy it to film/ to keep it
 npm run film:og       # writes public/og.jpg, the link-preview card
+python3 scripts/film-music.py   # composes the soundtrack again (needs numpy and ffmpeg)
+```
+
+## The PDF card
+
+The invitation as a four-page PDF for WhatsApp: `card/abhishek-weds-shweta.pdf`
+(invocation and hosts, the couple, Golden Moments, venue and R.S.V.P.). Its pages are
+`src/remotion/Card.tsx`, built from the film's pieces and `content/wedding.ts`.
+
+```bash
+npm run card          # writes card/abhishek-weds-shweta.pdf
 ```
 
 ## Deploy

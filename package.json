@@ -11,7 +11,8 @@
     "portraits": "node scripts/optimize-portraits.mjs",
     "film:studio": "node scripts/film.mjs studio",
     "film:render": "node scripts/film.mjs render",
-    "film:og": "node scripts/film.mjs og"
+    "film:og": "node scripts/film.mjs og",
+    "card": "node scripts/film.mjs card"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "pdf-lib": "^1.17.1",
     "sharp": "^0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
