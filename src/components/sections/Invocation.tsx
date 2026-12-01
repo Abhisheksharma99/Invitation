@@ -83,15 +83,15 @@ export function Invocation() {
         </Arch>
 
         <div className="relative mt-[clamp(0.75rem,3svh,2rem)] flex flex-col items-center gap-1">
-          <p data-rise lang="sa" className="font-deva text-[clamp(1.35rem,5.8vw,2.2rem)] text-gold-pale">
+          <p data-rise lang="sa" className="font-deva text-[clamp(1.35rem,min(6.6vw,3.4svh),2.2rem)] text-gold-pale">
             {wedding.invocation.salutation}
           </p>
           {wedding.invocation.shlok.map((line) => (
-            <p key={line} data-rise lang="sa" className="font-deva text-[clamp(1.05rem,4.6vw,1.6rem)] leading-snug">
+            <p key={line} data-rise lang="sa" className="font-deva text-[clamp(1.05rem,min(5.2vw,2.7svh),1.6rem)] leading-snug">
               {line}
             </p>
           ))}
-          <h1 data-rise className="mt-2 font-script text-[clamp(2.5rem,11vw,4.5rem)] leading-tight text-gold-pale">
+          <h1 data-rise className="mt-2 font-script text-[clamp(2.5rem,min(12.5vw,6.4svh),4.5rem)] leading-tight text-gold-pale">
             {wedding.invocation.title}
           </h1>
 

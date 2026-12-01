@@ -75,7 +75,7 @@ export function Hosts() {
       </div>
 
       <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-6">
-        <h2 data-names className="text-balance text-[clamp(1.75rem,7.4vw,3.25rem)] font-bold leading-tight text-gold-pale">
+        <h2 data-names className="text-balance text-[clamp(1.75rem,min(8.4vw,4.6svh),3.25rem)] font-bold leading-tight text-gold-pale">
           {wedding.hosts.names}
         </h2>
 
@@ -84,7 +84,7 @@ export function Hosts() {
           <circle cx="120" cy="12.5" r="1.8" fill="var(--gold-pale)" />
         </svg>
 
-        <p data-words className="max-w-[21ch] text-balance text-[clamp(1.35rem,5.9vw,2rem)] leading-snug sm:max-w-[32ch]">
+        <p data-words className="max-w-[21ch] text-balance text-[clamp(1.35rem,min(6.4vw,3.5svh),2rem)] leading-snug sm:max-w-[32ch]">
           {wedding.hosts.invitation}
         </p>
       </div>

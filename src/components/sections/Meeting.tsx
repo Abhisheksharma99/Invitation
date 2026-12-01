@@ -81,7 +81,8 @@ function Name({ who }: { who: Who }) {
   );
 }
 
-const LINE = "text-balance text-[clamp(1.05rem,4.6vw,1.5rem)] leading-snug";
+// sized by the shorter of the screen's two sides, so tall phones get larger lines and short ones still fit
+const LINE = "text-balance text-[clamp(1.05rem,min(5.3vw,2.6svh),1.5rem)] leading-snug";
 
 /**
  * Sections 3 to 5 as one scene. Two jharokhas draw themselves side by side.

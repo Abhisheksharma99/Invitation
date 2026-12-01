@@ -216,10 +216,10 @@ function Countdown() {
         const text = left === null ? "--" : String(value).padStart(2, "0");
         return (
           <div key={label} className="flex flex-col-reverse items-center gap-1.5">
-            <dt className="text-[clamp(0.8rem,3.4vw,1rem)] font-bold uppercase tracking-[0.14em] text-ivory-soft">
+            <dt className="text-[clamp(0.85rem,3.7vw,1rem)] font-bold uppercase tracking-[0.1em] text-ivory-soft">
               {label}
             </dt>
-            <dd className="flip-tile relative grid h-[clamp(4rem,19vw,5.5rem)] w-[clamp(4rem,19vw,5.5rem)] place-items-center overflow-hidden rounded-md border border-gold/70 bg-wine-panel text-[clamp(2rem,9.5vw,2.9rem)] font-bold tabular-nums text-gold-pale">
+            <dd className="flip-tile relative grid h-[clamp(4rem,19vw,5.5rem)] w-[clamp(4rem,19vw,5.5rem)] place-items-center overflow-hidden rounded-md border border-gold/70 bg-wine-panel text-[clamp(2rem,9.5vw,2.9rem)] font-bold lining-nums tabular-nums text-gold-pale">
               <span key={text} className="flip-digit">
                 {text}
               </span>

@@ -46,10 +46,12 @@ export function SiteChrome({ hasAudio }: { hasAudio: boolean }) {
         ease: "none",
         scrollTrigger: { start: 0, end: "max", scrub: true },
       });
-      // the seal appears once the guest is a screen into the invitation
+      // the seal appears only while the guest scrolls back up, a screen or more into
+      // the invitation, so it never sits on top of what they are reading on the way down
       ScrollTrigger.create({
         start: () => window.innerHeight,
-        onEnter: () => root.current?.toggleAttribute("data-scrolled", true),
+        end: "max",
+        onUpdate: (self) => root.current?.toggleAttribute("data-scrolled", self.direction < 0),
         onLeaveBack: () => root.current?.toggleAttribute("data-scrolled", false),
       });
     },

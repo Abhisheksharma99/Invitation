@@ -25,83 +25,56 @@ function shareLink() {
   return `https://wa.me/?text=${encodeURIComponent(`${wedding.couple.line}, ${wedding.couple.date}${here}`)}`;
 }
 
-/**
- * Section 10. Dhruvi's line types itself in a child's hand, the monogram seal
- * spins into its mandala, and the family's numbers become buttons to call.
- * Lanterns drift up behind; they rest while the section is off-screen. At the
- * foot are five lamps to light, and fireworks when they are all burning.
- */
 const LAMPS = 5;
 
 /**
- * Five lamps for the guest to light with a tap. Left alone they light
- * themselves a few seconds after coming into view. When the last one catches,
- * the sky fills with fireworks.
+ * Five lamps that light themselves, one after another, as the guest reaches
+ * them. When the last one catches, the sky fills with fireworks.
  */
 function Lamps({ onAllLit }: { onAllLit: () => void }) {
   const row = useRef<HTMLDivElement>(null);
   const { reducedMotion } = useMotion();
-  const [lit, setLit] = useState<boolean[]>(() => Array(LAMPS).fill(false));
-  const celebrated = useRef(false);
-  const allLit = reducedMotion || lit.every(Boolean);
-  const next = lit.indexOf(false);
-
-  const light = (index: number) => setLit((now) => now.map((on, i) => on || i === index));
+  const [count, setCount] = useState(0);
+  const lit = reducedMotion ? LAMPS : count;
 
   useEffect(() => {
-    if (!allLit || reducedMotion || celebrated.current) return;
-    celebrated.current = true;
-    onAllLit();
-  }, [allLit, reducedMotion, onAllLit]);
+    if (count === LAMPS && !reducedMotion) onAllLit();
+  }, [count, reducedMotion, onAllLit]);
 
-  // no tap after four seconds in view: the lamps catch one by one on their own
   useEffect(() => {
     const el = row.current;
     if (!el || reducedMotion) return;
-    let wait: ReturnType<typeof setTimeout>;
-    let each: ReturnType<typeof setInterval>;
+    let timers: ReturnType<typeof setTimeout>[] = [];
     const watcher = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         watcher.disconnect();
-        wait = setTimeout(() => {
-          each = setInterval(() => setLit((now) => {
-            const i = now.indexOf(false);
-            return i < 0 ? now : now.map((on, n) => on || n === i);
-          }), 550);
-        }, 4000);
+        timers = Array.from({ length: LAMPS }, (_, i) => setTimeout(() => setCount(i + 1), 480 * (i + 1)));
       },
-      { threshold: 0.8 },
+      { threshold: 0.9 },
     );
     watcher.observe(el);
     return () => {
       watcher.disconnect();
-      clearTimeout(wait);
-      clearInterval(each);
+      timers.forEach(clearTimeout);
     };
   }, [reducedMotion]);
 
   return (
-    <div ref={row} className="mt-[clamp(2.5rem,8svh,4.5rem)] flex items-end justify-center gap-[clamp(0.25rem,2vw,1.25rem)]">
-      {lit.map((on, i) => (
-        <button
-          key={i}
-          type="button"
-          onClick={() => light(i)}
-          aria-label="Light the lamp"
-          aria-pressed={reducedMotion || on}
-          className="relative cursor-pointer rounded-full p-1.5"
-        >
-          {i === next && !reducedMotion && (
-            <span className="gate-pulse absolute inset-x-2 top-1 aspect-square rounded-full border-2 border-gold-pale" />
-          )}
-          <Diya lit={reducedMotion || on} delay={i * 0.37} className="relative w-[clamp(2.4rem,11vw,3.4rem)]" />
-        </button>
+    <div ref={row} className="mt-[clamp(2.5rem,8svh,4.5rem)] flex items-end justify-center gap-[clamp(0.75rem,4vw,1.75rem)]" aria-hidden="true">
+      {Array.from({ length: LAMPS }, (_, i) => (
+        <Diya key={i} lit={i < lit} delay={i * 0.37} className="w-[clamp(2.4rem,11vw,3.4rem)]" />
       ))}
     </div>
   );
 }
 
+/**
+ * Section 10. Dhruvi's line types itself in a child's hand, the monogram seal
+ * spins into its mandala, and the family's numbers become buttons to call.
+ * Lanterns drift up behind; they rest while the section is off-screen. At the
+ * foot five lamps light themselves, and fireworks follow.
+ */
 export function Closing() {
   const root = useRef<HTMLElement>(null);
   const fireworks = useRef<FireworksHandle>(null);
@@ -199,7 +172,7 @@ export function Closing() {
 
         <p data-rise className="mt-[clamp(1.5rem,5svh,3rem)] text-xl font-bold tracking-[0.25em] text-gold">{wedding.closing.rsvp}</p>
         <p data-rise className="text-[clamp(2rem,8.6vw,3rem)] font-bold leading-tight">{wedding.closing.family}</p>
-        <p data-rise className="mt-1 text-[clamp(1.1rem,4.8vw,1.4rem)] text-ivory-soft">{wedding.closing.phones}</p>
+        <p data-rise className="mt-1 text-[clamp(1.1rem,4.8vw,1.4rem)] lining-nums text-ivory-soft">{wedding.closing.phones}</p>
 
         <div data-rise className="mt-5 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
           {PHONES.map((number) => (
@@ -207,7 +180,7 @@ export function Closing() {
               key={number}
               href={`tel:+91${number}`}
               aria-label={`Call ${number}`}
-              className="flex items-center justify-center gap-3 rounded-full bg-gold px-8 py-3.5 text-[clamp(1.5rem,6.4vw,1.9rem)] font-bold tabular-nums tracking-wide text-wine"
+              className="flex items-center justify-center gap-3 rounded-full bg-gold px-8 py-3.5 text-[clamp(1.5rem,6.4vw,1.9rem)] font-bold lining-nums tabular-nums tracking-wide text-wine"
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="currentColor" aria-hidden="true">
                 <path d="M6.6 2.5L9.7 2.9L11 7.7L8.8 9.5C9.9 11.9 12.1 14.1 14.5 15.2L16.3 13L21.1 14.3L21.5 17.4C21.6 19.6 19.6 21.5 17.4 21.5C9.2 21.5 2.5 14.8 2.5 6.6C2.5 4.4 4.4 2.4 6.6 2.5Z" />
