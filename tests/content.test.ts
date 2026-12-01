@@ -59,6 +59,11 @@ describe("content/wedding.ts matches HANDOVER.md section 2", () => {
       w.couple.date,
       w.functions.om,
       w.functions.title,
+      w.venue.label,
+      w.venue.name,
+      w.venue.address,
+      w.closing.rsvp,
+      w.closing.phones,
       w.monogram,
     ]).toEqual(quoted);
   });

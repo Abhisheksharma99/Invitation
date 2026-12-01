@@ -1,7 +1,8 @@
 import { wedding } from "@content/wedding";
 import { eventInstant, utcStamp } from "@/lib/events";
 
-// Written once by `next build` as a static file: out/wedding.ics
+// Written once by `next build` as a static file: out/functions.ics. (Not "wedding.ics":
+// that is the groom's-side file, and a phone that already has it would open the old one.)
 export const dynamic = "force-static";
 
 // The card gives start times only. Calendar apps need an end, so each entry is one hour long.

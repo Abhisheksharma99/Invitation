@@ -74,14 +74,15 @@ function Jharokha({ who }: { who: Who }) {
 
 function Name({ who }: { who: Who }) {
   return (
-    <h2 className="relative overflow-hidden px-3 font-display text-[clamp(2.1rem,10vw,4.25rem)] leading-[1.25] text-gold-deep">
+    <h2 className="relative overflow-hidden px-3 font-display text-[clamp(2.1rem,min(11vw,5.4svh),4.25rem)] leading-[1.25] text-gold-deep">
       <span data-name={who}>{wedding[who].name}</span>
       <span data-shimmer={who} className="name-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2" aria-hidden="true" />
     </h2>
   );
 }
 
-const LINE = "text-balance text-[clamp(1.05rem,4.6vw,1.5rem)] leading-snug";
+// sized by the shorter of the screen's two sides, so tall phones get larger lines and short ones still fit
+const LINE = "text-balance text-[clamp(1.05rem,min(5.3vw,2.6svh),1.5rem)] leading-snug";
 
 /**
  * Sections 3 to 5 as one scene. Two jharokhas draw themselves side by side.

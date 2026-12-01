@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { wedding } from "@content/wedding";
-import { countdownTarget, utcStamp, weddingDayEvents } from "@/lib/events";
+import { countdownTarget, utcStamp } from "@/lib/events";
 import { useMotion } from "@/components/motion/MotionProvider";
 import { JaalBackground } from "@/components/ornaments/JaalBackground";
 
@@ -97,6 +97,28 @@ function ScratchCard() {
       disableForReducedMotion: true,
     });
   };
+
+  // Left alone, the foil lifts by itself a moment after the card is in full view:
+  // a guest who does not know it can be scratched still gets the date.
+  const revealUnprompted = useEffectEvent(() => void reveal());
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let wait: ReturnType<typeof setTimeout>;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher.disconnect();
+        wait = setTimeout(revealUnprompted, 1400);
+      },
+      { threshold: 0.95 },
+    );
+    watcher.observe(canvas);
+    return () => {
+      watcher.disconnect();
+      clearTimeout(wait);
+    };
+  }, []);
 
   const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -216,7 +238,7 @@ function Countdown() {
         const text = left === null ? "--" : String(value).padStart(2, "0");
         return (
           <div key={label} className="flex flex-col-reverse items-center gap-1.5">
-            <dt className="text-[clamp(0.8rem,3.4vw,1rem)] font-bold uppercase tracking-[0.14em] text-ink-soft">
+            <dt className="text-[clamp(0.85rem,3.7vw,1rem)] font-bold uppercase tracking-[0.1em] text-ink-soft">
               {label}
             </dt>
             <dd className="flip-tile relative grid h-[clamp(4rem,19vw,5.5rem)] w-[clamp(4rem,19vw,5.5rem)] place-items-center overflow-hidden rounded-md border border-gold/70 bg-paper-panel text-[clamp(2rem,9.5vw,2.9rem)] font-bold lining-nums tabular-nums text-gold-deep">
@@ -233,21 +255,21 @@ function Countdown() {
 
 /* ── Add to calendar ────────────────────────────────────────────────────── */
 
-// An all-day entry for the wedding date. Google wants the end date exclusive.
-const weddingDate = weddingDayEvents[0].date;
-const dayAfter = utcStamp(new Date(Date.parse(`${weddingDate}T00:00:00Z`) + 86_400_000)).slice(0, 8);
+// One entry at the hour of the Marriage, with all the functions listed in its notes.
+const functions = wedding.functions.events;
 const GOOGLE_CALENDAR_URL = `https://calendar.google.com/calendar/render?${new URLSearchParams({
   action: "TEMPLATE",
   text: wedding.couple.line,
-  dates: `${weddingDate.replaceAll("-", "")}/${dayAfter}`,
-  details: weddingDayEvents.map((event) => `${event.name}: ${event.time}`).join("\n"),
+  dates: `${utcStamp(countdownTarget)}/${utcStamp(new Date(countdownTarget.getTime() + 3_600_000))}`,
+  details: functions.map((event) => `${event.name}: ${event.day} ${event.time}`).join("\n"),
+  location: `${wedding.venue.name}, ${wedding.venue.address}`,
 })}`;
 
 const LINK =
   "rounded-full border border-gold px-5 py-2.5 text-lg font-bold underline-offset-4 hover:underline";
 
 /**
- * The couple's line, a gold-foil card to scratch for the date, a countdown to the
+ * The couple's line, a gold-foil card over the date (it can be scratched, and lifts by itself once in view), a countdown to the
  * Marriage, and two ways to put the functions in a calendar.
  */
 export function TheDate() {
@@ -263,7 +285,7 @@ export function TheDate() {
         <div className="flex flex-col items-center gap-4">
           <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-gold">Add to calendar</h3>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href="/wedding.ics" download className={LINK}>
+            <a href="/functions.ics" download className={LINK}>
               All five functions (.ics)
             </a>
             <a href={GOOGLE_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className={LINK}>

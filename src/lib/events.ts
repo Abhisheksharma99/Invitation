@@ -9,9 +9,6 @@ export const eventInstant = (event: WeddingEvent) =>
 
 const events = wedding.functions.events;
 
-/** The functions on the wedding date itself (the last day on the card). */
-export const weddingDayEvents = events.filter((event) => event.date === events[events.length - 1].date);
-
 /** The countdown runs to the last function (Marriage). */
 export const countdownTarget = eventInstant(events[events.length - 1]);
 

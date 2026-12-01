@@ -72,9 +72,20 @@ Use this text exactly: spelling, capitalisation, punctuation and honorifics incl
 
 All times are India Standard Time (Asia/Kolkata).
 
+**Venue** (the same venue as on the groom's-side card; added at the couple's request on 1 December 2026)
+
+- `VENUE`
+- `Dhusara, Sargam Palace`
+- `Tehsil & Distt. Una, H.P.`
+
+**Closing** (the number was given by the couple on 1 December 2026)
+
+- `R.S.V.P.`
+- `M: 8894920866`
+
 **Monogram:** `A & S`
 
-Not on this site until the bride's side supplies the wording (CONFIRM): the hosts' names and invitation sentence, the venue, a closing line, and R.S.V.P. names and numbers. The groom's-side versions of these are deliberately left out.
+Not on this site until the bride's side supplies the wording (CONFIRM): the hosts' names and invitation sentence, a closing line, and a family name for the R.S.V.P. The groom's-side versions of these are deliberately left out.
 
 ## 3. Assets supplied
 

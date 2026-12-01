@@ -113,11 +113,11 @@ export function Functions() {
             <li key={event.name} className="flex flex-col items-center">
               {i > 0 && <Rule className="mb-[clamp(1.25rem,4svh,2rem)] w-[min(100%,13rem)]" />}
               <div data-rise className="flex flex-col items-center">
-                <h3 className="font-display text-[clamp(1.9rem,8.4vw,3.25rem)] leading-tight text-gold-deep">{event.name}</h3>
-                <p className="mt-1 text-[clamp(1.1rem,4.8vw,1.5rem)] font-bold uppercase lining-nums leading-snug tracking-[0.08em]">
+                <h3 className="font-display text-[clamp(2rem,9.4vw,3.25rem)] leading-tight text-gold-deep">{event.name}</h3>
+                <p className="mt-1 text-[clamp(1.15rem,5.3vw,1.5rem)] font-bold uppercase lining-nums leading-snug tracking-[0.08em]">
                   {event.day}
                 </p>
-                <p className="text-[clamp(1.1rem,4.8vw,1.5rem)] font-bold uppercase lining-nums leading-snug tracking-[0.08em] text-gold-deep">
+                <p className="text-[clamp(1.15rem,5.3vw,1.5rem)] font-bold uppercase lining-nums leading-snug tracking-[0.08em] text-gold-deep">
                   {event.time}
                 </p>
               </div>

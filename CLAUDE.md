@@ -10,7 +10,7 @@ Section 2 of `HANDOVER.md` is the content brief for this branch (the rest of tha
 
 - Every visible string comes from `content/wedding.ts`. Components never hard-code invitation text.
 - `content/wedding.ts` mirrors section 2 of `HANDOVER.md` exactly. Never change names, dates, times, spellings, punctuation or honorifics. Never add events, relatives, quotes, hashtags or a story.
-- Hosts, venue, a closing line and R.S.V.P. are not on this site until the bride's side supplies the wording. Do not copy the groom's-side ones in.
+- The hosts' sentence, a closing line and a family name for the R.S.V.P. are not on this site until the bride's side supplies the wording. Do not copy the groom's-side ones in.
 - `npm test` compares the two files string for string. It must pass before a change is called done.
 - Interface labels that are not on the card ("Tap to open", "Reveal", "Add to calendar", "Share on WhatsApp") stay as they are; add no new ones without being asked.
 
@@ -44,7 +44,7 @@ Section 2 of `HANDOVER.md` is the content brief for this branch (the rest of tha
 ## Layout and build
 
 - Mobile first at 390 px wide; check 360 px. Desktop comes after.
-- Static export (`output: "export"`): no server code, no `next/image` optimisation. The only route handler is the static `wedding.ics` (`dynamic = "force-static"`).
+- Static export (`output: "export"`): no server code, no `next/image` optimisation. The only route handler is the static `functions.ics` (`dynamic = "force-static"`).
 - Keep `remotion` and every `@remotion/*` package on the same exact version.
 - No analytics, cookies, forms or third-party scripts.
 

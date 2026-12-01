@@ -59,6 +59,15 @@ export const wedding = {
       event("2026-12-12", "19:00", "Marriage", "December 12th, 2026", "at 7 PM"),
     ],
   },
+  venue: {
+    label: "VENUE",
+    name: "Dhusara, Sargam Palace",
+    address: "Tehsil & Distt. Una, H.P.",
+  },
+  closing: {
+    rsvp: "R.S.V.P.",
+    phones: "M: 8894920866",
+  },
   monogram: "A & S",
 } as const;
 

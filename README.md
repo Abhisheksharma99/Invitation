@@ -22,7 +22,8 @@ npm run dev        # http://localhost:3000
 | Any text on the invitation | `content/wedding.ts`, and the same line in section 2 of `HANDOVER.md` (a test compares the two) |
 | Portraits | Replace the PNG in `public/portraits/` under the same name, then `npm run portraits` |
 | Music | Add `public/audio/wedding.mp3`; the music toggle appears by itself |
-| Hosts, venue, R.S.V.P. | Not on this site yet. Send the bride's-side wording and they can be added |
+| Exact map pin | `VENUE_MAP_PIN` in `src/lib/venue.ts` |
+| Hosts' sentence, closing line | Not on this site yet. Send the bride's-side wording and they can be added |
 
 ## Personal links
 
