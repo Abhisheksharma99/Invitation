@@ -40,12 +40,12 @@ export const wedding = {
   },
   bride: {
     with: "with",
-    name: "Shweta",
+    name: "Shveta",
     lineage: "(D/o Mrs. Neelam Sharma & Mr. Suman Sharma)",
     address: "at Village Dathwada, Tehsil & Distt. Una",
   },
   couple: {
-    line: "Abhishek weds Shweta",
+    line: "Abhishek weds Shveta",
     date: "Saturday, 12th December 2026",
   },
   functions: {

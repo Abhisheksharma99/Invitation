@@ -28,6 +28,8 @@ It is the scrolling counterpart of the invitation video: the guest opens a link 
 
 **This is the `bride-side` branch.** It carries the bride's-side functions and its own look (ivory paper, gold, leaf green and blush; see `CLAUDE.md`). Sections 4 to 8 below describe the groom's-side site on `main` and are kept for reference only.
 
+The bride's name is spelt Shveta on this branch (changed from Shweta at the couple's request on 1 December 2026); the groom's-side site on main keeps Shweta.
+
 Use this text exactly: spelling, capitalisation, punctuation and honorifics included. Do not add events, relatives, quotes, hashtags or a love story. If something is not here, it does not go on the site.
 
 **Invocation**
@@ -46,13 +48,13 @@ Use this text exactly: spelling, capitalisation, punctuation and honorifics incl
 **Bride**
 
 - `with`
-- `Shweta`
+- `Shveta`
 - `(D/o Mrs. Neelam Sharma & Mr. Suman Sharma)`
 - `at Village Dathwada, Tehsil & Distt. Una`
 
 **Couple line**
 
-- `Abhishek weds Shweta`
+- `Abhishek weds Shveta`
 - `Saturday, 12th December 2026`
 
 **Functions & Ceremonies** (from the bride's-side functions card, received 1 December 2026; the card sets everything in capitals, which the site does with styling)

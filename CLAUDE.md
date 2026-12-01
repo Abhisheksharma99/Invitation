@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Abhishek weds Shweta, bride's side: project rules
+# Abhishek weds Shveta, bride's side: project rules
 
 This is the `bride-side` branch: the bride's-side functions, in their own look. The groom's-side site lives on `main`; do not merge one into the other.
 

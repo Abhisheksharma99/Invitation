@@ -1,4 +1,4 @@
-# Abhishek weds Shweta: bride's side
+# Abhishek weds Shveta: bride's side
 
 The `bride-side` branch: a single-page, mobile-first invitation to the bride's-side functions
 (Haldi, Lunch, Mehndi, DJ Night, Marriage), in its own ivory, gold and garden-green look.
@@ -27,7 +27,7 @@ npm run dev        # http://localhost:3000
 ## Personal links
 
 Put the guest's name at the end of the address and the opening screen greets them:
-"Dear Sharma Ji, you are warmly invited to the wedding of Abhishek & Shweta".
+"Dear Sharma Ji, you are warmly invited to the wedding of Abhishek & Shveta".
 
 | Link | Greeting |
 |---|---|
