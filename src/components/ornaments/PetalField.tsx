@@ -26,7 +26,7 @@ type Mote = {
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 type PetalFieldProps = {
-  /** Number of drifting marigold petals. */
+  /** Number of drifting blush petals. */
   petals?: number;
   /** Number of gold dust motes. */
   dust?: number;
@@ -49,8 +49,8 @@ export function PetalField({ petals = 14, dust = 36, className = "" }: PetalFiel
 
     const css = getComputedStyle(canvas);
     const gold = css.getPropertyValue("--gold").trim();
-    const marigold = css.getPropertyValue("--marigold").trim();
-    const ivory = css.getPropertyValue("--ivory").trim();
+    const blush = css.getPropertyValue("--blush").trim();
+    const ink = css.getPropertyValue("--gold-deep").trim();
 
     const dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 2);
     const thin = lowEnd ? 0.5 : 1;
@@ -66,7 +66,7 @@ export function PetalField({ petals = 14, dust = 36, className = "" }: PetalFiel
       phase: rand(0, Math.PI * 2),
       spin: rand(-0.8, 0.8),
       tumble: rand(0.6, 1.6),
-      colour: Math.random() < 0.7 ? marigold : gold,
+      colour: Math.random() < 0.7 ? blush : gold,
     }));
     const moteList: Mote[] = Array.from({ length: Math.round(dust * thin) }, () => ({
       x: Math.random(),
@@ -81,7 +81,7 @@ export function PetalField({ petals = 14, dust = 36, className = "" }: PetalFiel
 
       for (const m of moteList) {
         ctx.globalAlpha = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.3 + m.phase));
-        ctx.fillStyle = m.r > 1.3 ? ivory : gold;
+        ctx.fillStyle = m.r > 1.3 ? ink : gold;
         ctx.beginPath();
         ctx.arc(m.x * width + Math.sin(t * 0.4 + m.phase) * 8, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();

@@ -16,7 +16,7 @@ const subscribeNever = () => () => {};
 function Panel() {
   return (
     <div className="relative min-h-0 flex-1 border border-gold/60 p-1.5">
-      <div className="grid h-full place-items-center border border-brass/70 bg-wine/35">
+      <div className="grid h-full place-items-center border border-brass/70 bg-leaf-deep/40">
         <svg viewBox="-50 -50 100 100" className="h-[70%] max-h-28 w-[70%]" fill="none" stroke="var(--gold)" aria-hidden="true">
           <circle r="46" strokeOpacity="0.5" />
           {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
@@ -29,7 +29,7 @@ function Panel() {
               strokeWidth="1.2"
             />
           ))}
-          <circle r="6" fill="var(--brass)" stroke="var(--gold-pale)" />
+          <circle r="6" fill="var(--brass)" stroke="var(--gold-deep)" />
         </svg>
       </div>
     </div>
@@ -45,7 +45,7 @@ function Leaf({ side }: { side: "left" | "right" }) {
         left ? "left-0 origin-left" : "right-0 origin-right"
       }`}
       style={{
-        background: `linear-gradient(${left ? "100deg" : "260deg"}, var(--wine) 0%, var(--wine-panel) 55%, var(--wine-raised) 100%)`,
+        background: `linear-gradient(${left ? "100deg" : "260deg"}, var(--leaf-deep) 0%, var(--leaf) 70%, var(--leaf-light) 130%)`,
       }}
     >
       <div
@@ -68,7 +68,7 @@ function Leaf({ side }: { side: "left" | "right" }) {
       </div>
       {/* brass strip where the leaves meet */}
       <div
-        className={`absolute inset-y-0 w-1.5 bg-gradient-to-b from-gold-pale via-gold to-brass ${left ? "right-0" : "left-0"}`}
+        className={`absolute inset-y-0 w-1.5 bg-gradient-to-b from-gold-deep via-gold to-brass ${left ? "right-0" : "left-0"}`}
       />
     </div>
   );
@@ -78,16 +78,16 @@ function Seal() {
   return (
     <div data-seal className="relative grid h-36 w-36 place-items-center sm:h-44 sm:w-44">
       <span className="gate-rays absolute -inset-[70%] rounded-full" />
-      <span data-pulse className="gate-pulse absolute inset-0 rounded-full border-2 border-gold-pale" />
+      <span data-pulse className="gate-pulse absolute inset-0 rounded-full border-2 border-gold-deep" />
       <svg viewBox="-60 -60 120 120" className="absolute inset-0 h-full w-full" aria-hidden="true">
         {Array.from({ length: 20 }, (_, i) => (
           <circle key={i} r="7" cx="0" cy="-51" transform={`rotate(${i * 18})`} fill="var(--gold)" />
         ))}
         <circle r="52" fill="var(--gold)" />
-        <circle r="46" fill="var(--wine)" stroke="var(--brass)" strokeWidth="2" />
+        <circle r="46" fill="var(--paper)" stroke="var(--brass)" strokeWidth="2" />
         <circle r="41" fill="none" stroke="var(--gold)" strokeWidth="0.8" strokeDasharray="1 5" strokeLinecap="round" />
       </svg>
-      <span className="relative whitespace-nowrap font-script text-5xl leading-none text-gold-pale sm:text-6xl">
+      <span className="relative whitespace-nowrap font-display text-3xl leading-none text-gold-deep sm:text-4xl">
         {wedding.monogram}
       </span>
     </div>
@@ -95,7 +95,7 @@ function Seal() {
 }
 
 /**
- * Section 0. Closed palace doors over the whole screen. A tap, click, Enter or
+ * Section 0. A closed garden gate, green and gold, over the whole screen. A tap, click, Enter or
  * Space anywhere opens them; "Skip" removes them at once. Never shown to
  * reduced-motion visitors or twice in one session. Scrolling is locked in CSS
  * (globals.css) for as long as the gate is in the page.
@@ -133,7 +133,7 @@ export function Gate({ hasAudio }: { hasAudio: boolean }) {
   const burst = async () => {
     const { default: confetti } = await import("canvas-confetti");
     const css = getComputedStyle(document.documentElement);
-    const colors = ["--marigold", "--gold", "--ivory"].map((name) => css.getPropertyValue(name).trim());
+    const colors = ["--blush", "--gold", "--leaf-light"].map((name) => css.getPropertyValue(name).trim());
     const petal = confetti.shapeFromPath({ path: "M0 -10C8 -4 6 8 0 10C-6 8 -8 -4 0 -10Z" });
     const count = lowEnd ? 28 : 64;
     const shared = { colors, gravity: 0.65, ticks: 260, disableForReducedMotion: true };
@@ -185,7 +185,7 @@ export function Gate({ hasAudio }: { hasAudio: boolean }) {
       <div
         data-light
         className="invisible absolute inset-0"
-        style={{ background: "radial-gradient(ellipse at center, var(--gold-pale) 0%, transparent 65%)" }}
+        style={{ background: "radial-gradient(ellipse at center, var(--gold-deep) 0%, transparent 65%)" }}
       />
       <Leaf side="left" />
       <Leaf side="right" />
@@ -198,9 +198,9 @@ export function Gate({ hasAudio }: { hasAudio: boolean }) {
       >
         <span className="flex flex-col items-center gap-5">
           {guest && (
-            <span data-fade className="flex max-w-[88vw] flex-col items-center rounded-3xl border border-gold/70 bg-wine px-6 py-3 text-center">
-              <span className="font-script text-[clamp(2rem,8.6vw,3rem)] leading-tight text-gold-pale">Dear {guest},</span>
-              <span className="text-balance text-[clamp(1.05rem,4.6vw,1.4rem)] leading-snug text-ivory">
+            <span data-fade className="flex max-w-[88vw] flex-col items-center rounded-3xl border border-gold/70 bg-paper px-6 py-3 text-center">
+              <span className="font-display text-[clamp(1.4rem,6.2vw,2.2rem)] leading-tight text-gold-deep">Dear {guest},</span>
+              <span className="text-balance text-[clamp(1.05rem,4.6vw,1.4rem)] leading-snug text-ink">
                 you are warmly invited to the wedding of {wedding.groom.name} & {wedding.bride.name}
               </span>
             </span>
@@ -208,7 +208,7 @@ export function Gate({ hasAudio }: { hasAudio: boolean }) {
           <Seal />
           <span
             data-fade
-            className="gate-label rounded-full border border-gold/70 bg-wine px-6 py-2 text-lg font-bold uppercase tracking-[0.22em] text-ivory"
+            className="gate-label rounded-full border border-gold/70 bg-paper px-6 py-2 text-lg font-bold uppercase tracking-[0.22em] text-ink"
           >
             Tap to open
           </span>
@@ -219,7 +219,7 @@ export function Gate({ hasAudio }: { hasAudio: boolean }) {
         data-fade
         type="button"
         onClick={skip}
-        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 cursor-pointer rounded-full bg-wine px-5 py-2 text-lg text-ivory underline decoration-gold underline-offset-4"
+        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 cursor-pointer rounded-full bg-paper px-5 py-2 text-lg text-ink underline decoration-gold underline-offset-4"
       >
         Skip
       </button>

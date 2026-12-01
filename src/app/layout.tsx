@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Gochi_Hand, Great_Vibes, Tiro_Devanagari_Hindi } from "next/font/google";
+import { Cinzel_Decorative, Cormorant_Garamond, Tiro_Devanagari_Hindi } from "next/font/google";
 import { wedding } from "@content/wedding";
 import { GATE_BOOT_SCRIPT } from "@/lib/gate";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
-const script = Great_Vibes({
-  variable: "--font-great-vibes",
-  weight: "400",
+// names and headings: carved capitals, as on the functions card
+const display = Cinzel_Decorative({
+  variable: "--font-cinzel-decorative",
+  weight: "700",
   subsets: ["latin"],
   display: "swap",
 });
@@ -23,14 +24,6 @@ const devanagari = Tiro_Devanagari_Hindi({
   variable: "--font-tiro-devanagari",
   weight: "400",
   subsets: ["devanagari"],
-  display: "swap",
-});
-
-// Dhruvi's line only: a child's handwriting
-const hand = Gochi_Hand({
-  variable: "--font-gochi-hand",
-  weight: "400",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -50,14 +43,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  // family phone numbers are on the page: keep it out of search engines
+  // a private family invitation: keep it out of search engines
   robots: { index: false, follow: false },
   openGraph: { type: "website", title, description, images: [preview] },
   twitter: { card: "summary_large_image", title, description, images: [preview] },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4a0d1c",
+  themeColor: "#fffaf0",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -65,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning // the boot script below may add data-gate before hydration
-      className={`${script.variable} ${serif.variable} ${devanagari.variable} ${hand.variable} antialiased`}
+      className={`${display.variable} ${serif.variable} ${devanagari.variable} antialiased`}
     >
       <body>
         <script

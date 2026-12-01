@@ -1,7 +1,9 @@
-# Abhishek weds Shweta
+# Abhishek weds Shweta: bride's side
 
-A single-page, mobile-first wedding invitation for Saturday, 12th December 2026.
-`HANDOVER.md` is the brief; `CLAUDE.md` holds the project rules.
+The `bride-side` branch: a single-page, mobile-first invitation to the bride's-side functions
+(Haldi, Lunch, Mehndi, DJ Night, Marriage), in its own ivory, gold and garden-green look.
+The groom's-side site is the `main` branch. Section 2 of `HANDOVER.md` is the content brief;
+`CLAUDE.md` holds the project rules.
 
 ## Run
 
@@ -20,7 +22,7 @@ npm run dev        # http://localhost:3000
 | Any text on the invitation | `content/wedding.ts`, and the same line in section 2 of `HANDOVER.md` (a test compares the two) |
 | Portraits | Replace the PNG in `public/portraits/` under the same name, then `npm run portraits` |
 | Music | Add `public/audio/wedding.mp3`; the music toggle appears by itself |
-| Exact map pin | `VENUE_MAP_PIN` in `src/lib/venue.ts` |
+| Hosts, venue, R.S.V.P. | Not on this site yet. Send the bride's-side wording and they can be added |
 
 ## Personal links
 
@@ -36,32 +38,18 @@ Put the guest's name at the end of the address and the opening screen greets the
 The short form needs the rewrite in `vercel.json`. Names may contain letters of any script,
 spaces, dots, apostrophes and hyphens, up to 40 characters.
 
-## The film
-
-A 60-second video of the invitation for WhatsApp: `film/abhishek-weds-shweta.mp4`.
-It is not shown on the website. Its soundtrack, `public/audio/film.mp3`, is an original
-piece synthesised by `scripts/film-music.py`; replace that file with any licensed track
-and render again to change the music.
+## Link preview, film and PDF
 
 ```bash
-npm run film:studio   # preview
-npm run film:render   # writes out/abhishek-weds-shweta.mp4 (run after `npm run build`, which empties out/);
-                      # copy it to film/ to keep it
-npm run film:og       # writes public/og.jpg, the link-preview card
-python3 scripts/film-music.py   # composes the soundtrack again (needs numpy and ffmpeg)
+npm run og            # writes public/og.jpg, the card WhatsApp shows with the link
 ```
 
-## The PDF card
-
-The invitation as a four-page PDF for WhatsApp: `card/abhishek-weds-shweta.pdf`
-(invocation and hosts, the couple, Golden Moments, venue and R.S.V.P.). Its pages are
-`src/remotion/Card.tsx`, built from the film's pieces and `content/wedding.ts`.
-
-```bash
-npm run card          # writes card/abhishek-weds-shweta.pdf
-```
+`film/` and `card/` hold the groom's-side film and PDF card as files. They are made on
+`main` and do not show this branch's functions.
 
 ## Deploy
 
-Hosted on Vercel as a static export. Pushing to `main` deploys. The page is marked
-noindex because it shows family phone numbers.
+Deploy this branch as its own Vercel project: Add New > Project > import the same
+repository, then in Settings > Git (or Environments > Production) set the production
+branch to `bride-side`. Every push to `bride-side` then deploys this site, and `main`
+keeps deploying the groom's-side project. It is a static export; the page is marked noindex.

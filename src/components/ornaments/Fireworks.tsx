@@ -28,7 +28,7 @@ export function Fireworks({ ref, className = "" }: { ref: Ref<FireworksHandle>; 
     if (!canvas || !ctx || reducedMotion) return;
 
     const css = getComputedStyle(canvas);
-    const colours = ["--gold", "--marigold", "--ivory"].map((name) => css.getPropertyValue(name).trim());
+    const colours = ["--gold", "--rose", "--leaf-light"].map((name) => css.getPropertyValue(name).trim());
     const sparks: Spark[] = [];
     const timers: ReturnType<typeof setTimeout>[] = [];
     let frame = 0;
@@ -49,7 +49,7 @@ export function Fireworks({ ref, className = "" }: { ref: Ref<FireworksHandle>; 
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over"; // on paper, light cannot add up
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.age += dt;

@@ -17,13 +17,13 @@ export function GET() {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escape(wedding.couple.line)}`,
-    ...wedding.goldenMoments.events.flatMap((event, index) => {
+    ...wedding.functions.events.flatMap((event, index) => {
       const start = eventInstant(event);
       const end = new Date(start.getTime() + ENTRY_MINUTES * 60_000);
       return [
         "BEGIN:VEVENT",
-        `UID:golden-moment-${index + 1}@abhishek-weds-shweta`,
-        `DTSTAMP:${utcStamp(eventInstant(wedding.goldenMoments.events[0]))}`,
+        `UID:function-${index + 1}@abhishek-weds-shweta`,
+        `DTSTAMP:${utcStamp(eventInstant(wedding.functions.events[0]))}`,
         `DTSTART:${utcStamp(start)}`,
         `DTEND:${utcStamp(end)}`,
         `SUMMARY:${escape(`${event.name} (${wedding.couple.line})`)}`,

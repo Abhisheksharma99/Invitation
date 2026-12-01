@@ -26,6 +26,8 @@ It is the scrolling counterpart of the invitation video: the guest opens a link 
 
 ## 2. Invitation content (source of truth)
 
+**This is the `bride-side` branch.** It carries the bride's-side functions and its own look (ivory paper, gold, leaf green and blush; see `CLAUDE.md`). Sections 4 to 8 below describe the groom's-side site on `main` and are kept for reference only.
+
 Use this text exactly: spelling, capitalisation, punctuation and honorifics included. Do not add events, relatives, quotes, hashtags or a love story. If something is not here, it does not go on the site.
 
 **Invocation**
@@ -34,11 +36,6 @@ Use this text exactly: spelling, capitalisation, punctuation and honorifics incl
 - `वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।`
 - `निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥`
 - `Wedding Invitation`
-
-**Hosts**
-
-- `Smt. Veena & Sh. Ram Kumar Sharma`
-- `solicit your gracious presence & blessings on the auspicious occasion of the wedding ceremony of their beloved loving son`
 
 **Groom**
 
@@ -58,35 +55,24 @@ Use this text exactly: spelling, capitalisation, punctuation and honorifics incl
 - `Abhishek weds Shweta`
 - `Saturday, 12th December 2026`
 
-**Golden Moments** (the section title is exactly `Golden Moments`)
+**Functions & Ceremonies** (from the bride's-side functions card, received 1 December 2026; the card sets everything in capitals, which the site does with styling)
 
-| Day | Event | Time |
+- `ॐ`
+- `Functions & Ceremonies`
+
+| Function | Date | Time |
 |---|---|---|
-| Thursday, 10th December 2026 | Sunder Kand | 8:30 AM |
-| Friday, 11th December 2026 | Nanka Mail | 11:00 AM |
-| Friday, 11th December 2026 | Lunch | 1:30 PM |
-| Saturday, 12th December 2026 | Sehrabandi | 3:00 PM |
-| Saturday, 12th December 2026 | Departure of Barat | 5:30 PM |
-| Sunday, 13th December 2026 | Vadhu Pravesh | 5:00 AM |
+| Haldi | December 11th, 2026 | at 10 AM |
+| Lunch | December 11th, 2026 | at 12 PM |
+| Mehndi | December 11th, 2026 | at 3 PM |
+| DJ Night | December 11th, 2026 | at 8 PM |
+| Marriage | December 12th, 2026 | at 7 PM |
 
 All times are India Standard Time (Asia/Kolkata).
 
-**Venue**
-
-- `VENUE`
-- `Dhusara, Sargam Palace`
-- `Tehsil & Distt. Una, H.P.`
-
-(The Hindi note about clothes was removed from the invitation at the couple's request on 25 November 2026.)
-
-**Closing**
-
-- `Na koi phone, na koi bahana, mere chachu ki shadi me jalul-jalul aana ji..... Dhruvi`
-- `With best compliments from all relatives & friends`
-- `R.S.V.P.` / `Sharma Family`
-- `M: 8826133717, 8076763711`
-
 **Monogram:** `A & S`
+
+Not on this site until the bride's side supplies the wording (CONFIRM): the hosts' names and invitation sentence, the venue, a closing line, and R.S.V.P. names and numbers. The groom's-side versions of these are deliberately left out.
 
 ## 3. Assets supplied
 

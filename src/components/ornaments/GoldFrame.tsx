@@ -19,14 +19,14 @@ function Corner({ className }: { className: string }) {
     >
       {/* the frame steps in at each corner around a small bloom */}
       <path d="M2 56V26C2 22 4 20 8 20H14C17 20 20 17 20 14V8C20 4 22 2 26 2H56" strokeWidth="2" />
-      <path d="M10 56V30M30 10H56" stroke="var(--gold-pale)" strokeWidth="1" />
+      <path d="M10 56V30M30 10H56" stroke="var(--gold-deep)" strokeWidth="1" />
       <path
         d="M30 30C30 24 34 20 40 20C40 26 36 30 30 30ZM30 30C24 30 20 34 20 40C26 40 30 36 30 30Z"
         fill="var(--gold)"
         fillOpacity="0.35"
         strokeWidth="1"
       />
-      <circle cx="30" cy="30" r="2" fill="var(--gold-pale)" stroke="none" />
+      <circle cx="30" cy="30" r="2" fill="var(--gold-deep)" stroke="none" />
     </svg>
   );
 }
@@ -57,11 +57,11 @@ export function GoldFrame({ children, className = "" }: GoldFrameProps) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-2 border border-gold-pale/50 [clip-path:inset(0_2.6rem)]"
+        className="pointer-events-none absolute inset-2 border border-gold-deep/50 [clip-path:inset(0_2.6rem)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-2 border border-gold-pale/50 [clip-path:inset(2.6rem_0)]"
+        className="pointer-events-none absolute inset-2 border border-gold-deep/50 [clip-path:inset(2.6rem_0)]"
         aria-hidden="true"
       />
       {CORNERS.map((position) => (

@@ -7,8 +7,8 @@ import { Mandala } from "@/components/ornaments/Mandala";
 export function OgCard() {
   return (
     <AbsoluteFill
-      className="film font-serif text-ivory"
-      style={{ background: "radial-gradient(ellipse 70% 90% at 28% 50%, var(--wine-raised), var(--wine) 80%)" }}
+      className="font-serif text-ink"
+      style={{ background: "radial-gradient(ellipse 70% 90% at 28% 50%, var(--paper-raised), var(--paper) 80%)" }}
     >
       <JaalBackground opacity={0.1} cell={90} />
       <div style={{ position: "absolute", inset: 22, border: "3px solid var(--gold)" }} />
@@ -17,15 +17,15 @@ export function OgCard() {
         <div style={{ width: 400, flexShrink: 0 }}>
           <Mandala className="w-full">
             <span
-              className="font-script text-gold-pale"
-              style={{ fontSize: 104, lineHeight: 1, background: "var(--wine)", borderRadius: "50%", padding: "30px 24px" }}
+              className="font-display text-gold-deep"
+              style={{ fontSize: 62, lineHeight: 1, background: "var(--paper)", borderRadius: "50%", padding: "30px 24px" }}
             >
               {wedding.monogram}
             </span>
           </Mandala>
         </div>
         <div style={{ flex: 1, textAlign: "center" }}>
-          <div className="font-script text-gold-pale" style={{ fontSize: 108, lineHeight: 1.2 }}>
+          <div className="font-display text-gold-deep" style={{ fontSize: 66, lineHeight: 1.25 }}>
             {wedding.couple.line}
           </div>
           <div style={{ width: 300, height: 2, background: "var(--gold)", margin: "22px auto" }} />

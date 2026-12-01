@@ -21,7 +21,7 @@ export function SparkleTrail() {
 
     const css = getComputedStyle(canvas);
     const gold = css.getPropertyValue("--gold").trim();
-    const ivory = css.getPropertyValue("--ivory").trim();
+    const ink = css.getPropertyValue("--blush").trim();
     const motes: Mote[] = [];
     let frame = 0;
     let last = 0;
@@ -51,7 +51,7 @@ export function SparkleTrail() {
         m.y += m.vy * dt;
         const fade = 1 - m.age / m.life;
         ctx.globalAlpha = fade * 0.9;
-        ctx.fillStyle = m.pale ? ivory : gold;
+        ctx.fillStyle = m.pale ? ink : gold;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.size * (0.4 + 0.6 * fade), 0, Math.PI * 2);
         ctx.fill();

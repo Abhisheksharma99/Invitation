@@ -110,7 +110,7 @@ export function Arch({ children, draw = false, wide = false, className = "" }: A
           </clipPath>
         </defs>
         <path className="arch-line" d={s.outer} stroke="var(--gold)" strokeWidth="3" />
-        <path className="arch-line" d={s.inner} stroke="var(--gold-pale)" strokeWidth="1.25" />
+        <path className="arch-line" d={s.inner} stroke="var(--gold-deep)" strokeWidth="1.25" />
         <path className="arch-line" d={s.trim} stroke="var(--gold)" strokeWidth="2.5" strokeLinecap="round" />
         {/* lotus-bud finial */}
         <g className="arch-finial" fill="var(--gold)" transform={`translate(${s.W / 2 - 200})`}>

@@ -40,26 +40,26 @@ function ScratchCard() {
       ctx.fillRect(0, 0, w, h);
       // bands of sheen
       const sheen = ctx.createLinearGradient(0, 0, w, h);
-      const ivory = colour("--ivory");
+      const light = colour("--paper");
       for (const [stop, alpha] of [[0, 0.1], [0.22, 0.55], [0.4, 0.05], [0.62, 0.45], [0.8, 0.05], [1, 0.3]]) {
         // #rrggbb plus a two-digit alpha
-        sheen.addColorStop(stop, ivory + Math.round(alpha * 255).toString(16).padStart(2, "0"));
+        sheen.addColorStop(stop, light + Math.round(alpha * 255).toString(16).padStart(2, "0"));
       }
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, w, h);
       // foil grain
       for (let i = 0; i < 900; i++) {
         ctx.globalAlpha = Math.random() * 0.22;
-        ctx.fillStyle = Math.random() < 0.5 ? colour("--ivory") : colour("--wine");
+        ctx.fillStyle = Math.random() < 0.5 ? colour("--ink") : colour("--paper");
         ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
       }
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = colour("--wine");
+      ctx.strokeStyle = colour("--ink");
       ctx.globalAlpha = 0.35;
       ctx.lineWidth = 1;
       ctx.strokeRect(7.5, 7.5, w - 15, h - 15);
       ctx.globalAlpha = 0.9;
-      ctx.fillStyle = colour("--wine");
+      ctx.fillStyle = colour("--ink");
       ctx.font = `700 ${Math.round(Math.min(w / 13, 28))}px ${css.fontFamily}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -89,7 +89,7 @@ function ScratchCard() {
       scalar: 0.8,
       ticks: 160,
       gravity: 0.8,
-      colors: ["--marigold", "--gold", "--ivory"].map((name) => css.getPropertyValue(name).trim()),
+      colors: ["--blush", "--gold", "--leaf-light"].map((name) => css.getPropertyValue(name).trim()),
       origin: {
         x: (box.left + box.width / 2) / window.innerWidth,
         y: (box.top + box.height / 2) / window.innerHeight,
@@ -139,10 +139,10 @@ function ScratchCard() {
 
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="relative aspect-[5/2] w-[min(100%,27rem)] border-2 border-gold bg-wine-panel">
+      <div className="relative aspect-[5/2] w-[min(100%,27rem)] border-2 border-gold bg-paper-panel">
         <p
           data-testid="revealed-date"
-          className="grid h-full place-items-center text-balance px-4 text-[clamp(1.5rem,6.8vw,2.25rem)] font-bold leading-tight text-gold-pale"
+          className="grid h-full place-items-center text-balance px-4 text-[clamp(1.5rem,6.8vw,2.25rem)] font-bold leading-tight text-gold-deep"
         >
           {wedding.couple.date}
         </p>
@@ -203,7 +203,7 @@ function Countdown() {
 
   if (left !== null && left <= 0) {
     return (
-      <p className="font-script text-[clamp(2.4rem,10vw,3.75rem)] leading-tight text-gold-pale">
+      <p className="text-balance font-display text-[clamp(1.6rem,7vw,2.75rem)] leading-tight text-gold-deep">
         The celebrations have begun
       </p>
     );
@@ -216,10 +216,10 @@ function Countdown() {
         const text = left === null ? "--" : String(value).padStart(2, "0");
         return (
           <div key={label} className="flex flex-col-reverse items-center gap-1.5">
-            <dt className="text-[clamp(0.8rem,3.4vw,1rem)] font-bold uppercase tracking-[0.14em] text-ivory-soft">
+            <dt className="text-[clamp(0.8rem,3.4vw,1rem)] font-bold uppercase tracking-[0.14em] text-ink-soft">
               {label}
             </dt>
-            <dd className="flip-tile relative grid h-[clamp(4rem,19vw,5.5rem)] w-[clamp(4rem,19vw,5.5rem)] place-items-center overflow-hidden rounded-md border border-gold/70 bg-wine-panel text-[clamp(2rem,9.5vw,2.9rem)] font-bold tabular-nums text-gold-pale">
+            <dd className="flip-tile relative grid h-[clamp(4rem,19vw,5.5rem)] w-[clamp(4rem,19vw,5.5rem)] place-items-center overflow-hidden rounded-md border border-gold/70 bg-paper-panel text-[clamp(2rem,9.5vw,2.9rem)] font-bold lining-nums tabular-nums text-gold-deep">
               <span key={text} className="flip-digit">
                 {text}
               </span>
@@ -247,15 +247,15 @@ const LINK =
   "rounded-full border border-gold px-5 py-2.5 text-lg font-bold underline-offset-4 hover:underline";
 
 /**
- * Section 6. The couple's line, a gold-foil card to scratch for the date, a countdown to the
- * Departure of Barat, and two ways to put the days in a calendar.
+ * The couple's line, a gold-foil card to scratch for the date, a countdown to the
+ * Marriage, and two ways to put the functions in a calendar.
  */
 export function TheDate() {
   return (
     <section data-section="date" className="relative overflow-hidden px-5 py-[clamp(4rem,12svh,7rem)] text-center">
       <JaalBackground opacity={0.08} />
       <div className="relative mx-auto flex max-w-xl flex-col items-center gap-[clamp(2.5rem,7svh,4rem)]">
-        <h2 className="font-script text-[clamp(2.7rem,12.5vw,5.5rem)] leading-[1.2] text-gold-pale">
+        <h2 className="text-balance font-display text-[clamp(2rem,9vw,4rem)] leading-[1.25] text-gold-deep">
           {wedding.couple.line}
         </h2>
         <ScratchCard />
@@ -264,7 +264,7 @@ export function TheDate() {
           <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-gold">Add to calendar</h3>
           <div className="flex flex-wrap justify-center gap-3">
             <a href="/wedding.ics" download className={LINK}>
-              All six events (.ics)
+              All five functions (.ics)
             </a>
             <a href={GOOGLE_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
               Google Calendar

@@ -36,11 +36,11 @@ function Jharokha({ who }: { who: Who }) {
       <div
         data-glow
         className="pointer-events-none absolute -inset-[18%] opacity-0"
-        style={{ background: "radial-gradient(ellipse at 50% 55%, color-mix(in oklab, var(--saffron) 55%, transparent), transparent 68%)" }}
+        style={{ background: "radial-gradient(ellipse at 50% 55%, color-mix(in oklab, var(--glow) 55%, transparent), transparent 68%)" }}
       />
       <PortraitArch who={who} className="w-full">
         {/* the portrait comes out of shadow, then light passes across it */}
-        <div data-tint className="pointer-events-none absolute inset-0 bg-wine opacity-0" />
+        <div data-tint className="pointer-events-none absolute inset-0 bg-paper opacity-0" />
         <div data-shine className="portrait-shine pointer-events-none absolute inset-y-0 left-0 w-full" />
         {who === "groom" ? (
           // two carved leaves on hinges
@@ -65,7 +65,7 @@ function Jharokha({ who }: { who: Who }) {
           style={{ left: `${left}%`, top: `${top}%`, width: `${size}rem` }}
           aria-hidden="true"
         >
-          <path d="M0 -10L2 -2L10 0L2 2L0 10L-2 2L-10 0L-2 -2Z" fill="var(--gold-pale)" />
+          <path d="M0 -10L2 -2L10 0L2 2L0 10L-2 2L-10 0L-2 -2Z" fill="var(--gold-deep)" />
         </svg>
       ))}
     </div>
@@ -74,7 +74,7 @@ function Jharokha({ who }: { who: Who }) {
 
 function Name({ who }: { who: Who }) {
   return (
-    <h2 className="relative overflow-hidden px-3 font-script text-[clamp(3rem,14.5vw,5.5rem)] leading-[1.15] text-gold-pale">
+    <h2 className="relative overflow-hidden px-3 font-display text-[clamp(2.1rem,10vw,4.25rem)] leading-[1.25] text-gold-deep">
       <span data-name={who}>{wedding[who].name}</span>
       <span data-shimmer={who} className="name-shimmer pointer-events-none absolute inset-y-0 left-0 w-1/2" aria-hidden="true" />
     </h2>
@@ -87,7 +87,7 @@ const LINE = "text-balance text-[clamp(1.05rem,4.6vw,1.5rem)] leading-snug";
  * Sections 3 to 5 as one scene. Two jharokhas draw themselves side by side.
  * Scrolling swings his doors open and lifts her veil, each portrait coming out
  * of shadow under a pass of light; writes each name with its family lines;
- * then hangs a marigold varmala from one arch to the other, bloom by bloom,
+ * then hangs a blush varmala from one arch to the other, bloom by bloom,
  * under petals and fireworks.
  */
 export function Meeting() {
@@ -135,7 +135,7 @@ export function Meeting() {
             scalar: 1.5,
             ticks: 240,
             shapes: [confetti.shapeFromPath({ path: "M0 -10C8 -4 6 8 0 10C-6 8 -8 -4 0 -10Z" })],
-            colors: ["--marigold", "--gold", "--ivory"].map((name) => css.getPropertyValue(name).trim()),
+            colors: ["--blush", "--gold", "--leaf-light"].map((name) => css.getPropertyValue(name).trim()),
             origin: { x: (box.left + box.width / 2) / window.innerWidth, y: (box.top + box.height / 2) / window.innerHeight },
             disableForReducedMotion: true,
           });
@@ -203,7 +203,7 @@ export function Meeting() {
       ref={root}
       data-section="meeting"
       className="relative flex h-svh min-h-[36rem] flex-col items-center justify-center overflow-hidden px-4 py-4 text-center"
-      style={{ background: "radial-gradient(ellipse 100% 55% at 50% 30%, var(--wine-raised), var(--wine) 78%)" }}
+      style={{ background: "radial-gradient(ellipse 100% 55% at 50% 30%, var(--paper-raised), var(--paper) 78%)" }}
     >
       <JaalBackground opacity={0.1} />
       <PetalField petals={10} dust={28} />
@@ -223,7 +223,7 @@ export function Meeting() {
             <span
               key={i}
               data-bloom
-              className={`garland-bloom absolute rounded-full ${bloom.big ? "w-[7.5%]" : "w-[5.2%]"} ${bloom.alt ? "bg-saffron" : "bg-marigold"}`}
+              className={`garland-bloom absolute rounded-full ${bloom.big ? "w-[7.5%]" : "w-[5.2%]"} ${bloom.alt ? "bg-glow" : "bg-blush"}`}
               style={{ left: `${bloom.x}%`, top: `${bloom.y}%` }}
             />
           ))}
@@ -239,7 +239,7 @@ export function Meeting() {
         <Name who="groom" />
         <div data-lines="groom">
           <p className={LINE}>{wedding.groom.lineage}</p>
-          <p className={`${LINE} text-ivory-soft`}>{wedding.groom.address}</p>
+          <p className={`${LINE} text-ink-soft`}>{wedding.groom.address}</p>
         </div>
         <p data-with className="mt-[clamp(0.4rem,1.6svh,1rem)] text-[clamp(1.15rem,5vw,1.6rem)] leading-none text-gold">
           {wedding.bride.with}
@@ -247,7 +247,7 @@ export function Meeting() {
         <Name who="bride" />
         <div data-lines="bride">
           <p className={LINE}>{wedding.bride.lineage}</p>
-          <p className={`${LINE} text-ivory-soft`}>{wedding.bride.address}</p>
+          <p className={`${LINE} text-ink-soft`}>{wedding.bride.address}</p>
         </div>
       </div>
     </section>

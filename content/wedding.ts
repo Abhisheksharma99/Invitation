@@ -11,18 +11,18 @@ export type WeddingEvent = {
   start: string;
   timeZone: typeof TIME_ZONE;
   /** Printed exactly as on the card. */
-  day: string;
   name: string;
+  day: string;
   time: string;
 };
 
 const event = (
   date: string,
   start: string,
-  day: string,
   name: string,
+  day: string,
   time: string,
-): WeddingEvent => ({ date, start, timeZone: TIME_ZONE, day, name, time });
+): WeddingEvent => ({ date, start, timeZone: TIME_ZONE, name, day, time });
 
 export const wedding = {
   invocation: {
@@ -32,11 +32,6 @@ export const wedding = {
       "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
     ],
     title: "Wedding Invitation",
-  },
-  hosts: {
-    names: "Smt. Veena & Sh. Ram Kumar Sharma",
-    invitation:
-      "solicit your gracious presence & blessings on the auspicious occasion of the wedding ceremony of their beloved loving son",
   },
   groom: {
     name: "Abhishek",
@@ -53,29 +48,16 @@ export const wedding = {
     line: "Abhishek weds Shweta",
     date: "Saturday, 12th December 2026",
   },
-  goldenMoments: {
-    title: "Golden Moments",
+  functions: {
+    om: "ॐ",
+    title: "Functions & Ceremonies",
     events: [
-      event("2026-12-10", "08:30", "Thursday, 10th December 2026", "Sunder Kand", "8:30 AM"),
-      event("2026-12-11", "11:00", "Friday, 11th December 2026", "Nanka Mail", "11:00 AM"),
-      event("2026-12-11", "13:30", "Friday, 11th December 2026", "Lunch", "1:30 PM"),
-      event("2026-12-12", "15:00", "Saturday, 12th December 2026", "Sehrabandi", "3:00 PM"),
-      event("2026-12-12", "17:30", "Saturday, 12th December 2026", "Departure of Barat", "5:30 PM"),
-      event("2026-12-13", "05:00", "Sunday, 13th December 2026", "Vadhu Pravesh", "5:00 AM"),
+      event("2026-12-11", "10:00", "Haldi", "December 11th, 2026", "at 10 AM"),
+      event("2026-12-11", "12:00", "Lunch", "December 11th, 2026", "at 12 PM"),
+      event("2026-12-11", "15:00", "Mehndi", "December 11th, 2026", "at 3 PM"),
+      event("2026-12-11", "20:00", "DJ Night", "December 11th, 2026", "at 8 PM"),
+      event("2026-12-12", "19:00", "Marriage", "December 12th, 2026", "at 7 PM"),
     ],
-  },
-  venue: {
-    label: "VENUE",
-    name: "Dhusara, Sargam Palace",
-    address: "Tehsil & Distt. Una, H.P.",
-  },
-  closing: {
-    dhruvi:
-      "Na koi phone, na koi bahana, mere chachu ki shadi me jalul-jalul aana ji..... Dhruvi",
-    compliments: "With best compliments from all relatives & friends",
-    rsvp: "R.S.V.P.",
-    family: "Sharma Family",
-    phones: "M: 8826133717, 8076763711",
   },
   monogram: "A & S",
 } as const;

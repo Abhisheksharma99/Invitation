@@ -21,7 +21,7 @@ export function announceGateOpening() {
   window.dispatchEvent(new Event(EVENT));
 }
 
-/** The gate is gone: unlock scrolling and remember it for this session. */
+/** The gate is gone: unlock scrolling and remrose it for this session. */
 export function markGateOpen() {
   if (!document.documentElement.dataset.gate) window.dispatchEvent(new Event(EVENT));
   document.documentElement.dataset.gate = "open";

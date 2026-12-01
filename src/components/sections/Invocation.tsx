@@ -64,7 +64,7 @@ export function Invocation() {
       ref={root}
       data-section="invocation"
       className="relative flex h-svh min-h-[34rem] flex-col items-center justify-between overflow-hidden px-5 pb-5 pt-[max(1.5rem,4svh)] text-center"
-      style={{ background: "radial-gradient(ellipse 90% 60% at 50% 32%, var(--wine-raised), var(--wine) 75%)" }}
+      style={{ background: "radial-gradient(ellipse 90% 60% at 50% 32%, var(--paper-raised), var(--paper) 75%)" }}
     >
       <JaalBackground opacity={0.1} />
       {/* behind the text, so nothing drifts across a line being read */}
@@ -83,7 +83,7 @@ export function Invocation() {
         </Arch>
 
         <div className="relative mt-[clamp(0.75rem,3svh,2rem)] flex flex-col items-center gap-1">
-          <p data-rise lang="sa" className="font-deva text-[clamp(1.35rem,5.8vw,2.2rem)] text-gold-pale">
+          <p data-rise lang="sa" className="font-deva text-[clamp(1.35rem,5.8vw,2.2rem)] text-gold-deep">
             {wedding.invocation.salutation}
           </p>
           {wedding.invocation.shlok.map((line) => (
@@ -91,13 +91,13 @@ export function Invocation() {
               {line}
             </p>
           ))}
-          <h1 data-rise className="mt-2 font-script text-[clamp(2.5rem,11vw,4.5rem)] leading-tight text-gold-pale">
+          <h1 data-rise className="mt-2 whitespace-nowrap font-display text-[clamp(1.35rem,6.3vw,3rem)] leading-tight text-gold-deep">
             {wedding.invocation.title}
           </h1>
 
           {/* scroll cue: sits where the text will rise, gone on the first scroll */}
           <div data-hint-fade className="hint pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
-            <svg data-hint viewBox="0 0 40 56" className="scroll-cue h-14 w-10" fill="none" stroke="var(--gold-pale)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg data-hint viewBox="0 0 40 56" className="scroll-cue h-14 w-10" fill="none" stroke="var(--gold-deep)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 8L20 20L32 8M8 26L20 38L32 26" />
             </svg>
           </div>

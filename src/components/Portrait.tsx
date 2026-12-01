@@ -45,7 +45,7 @@ export function PortraitArch({ who, children, className = "" }: PortraitArchProp
     <Arch wide={who === "couple"} className={className}>
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, var(--wine-raised), var(--wine-panel))" }}
+        style={{ background: "linear-gradient(to bottom, var(--paper-raised), var(--paper-panel))" }}
       />
       <picture>
         <source srcSet={`/portraits/${p.file}.avif`} type="image/avif" />

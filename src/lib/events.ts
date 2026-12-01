@@ -7,23 +7,13 @@ const INDIA_OFFSET = "+05:30";
 export const eventInstant = (event: WeddingEvent) =>
   new Date(`${event.date}T${event.start}:00${INDIA_OFFSET}`);
 
-export type WeddingDay = { day: string; date: string; events: WeddingEvent[] };
+const events = wedding.functions.events;
 
-/** The Golden Moments grouped by day, in order. */
-export const weddingDays: WeddingDay[] = [];
-for (const event of wedding.goldenMoments.events) {
-  const last = weddingDays.at(-1);
-  if (last?.date === event.date) last.events.push(event);
-  else weddingDays.push({ day: event.day, date: event.date, events: [event] });
-}
+/** The functions on the wedding date itself (the last day on the card). */
+export const weddingDayEvents = events.filter((event) => event.date === events[events.length - 1].date);
 
-/** Events on the wedding date itself. */
-export const weddingDayEvents = wedding.goldenMoments.events.filter(
-  (event) => event.day === wedding.couple.date,
-);
-
-/** The countdown runs to the last event of the wedding day (Departure of Barat). */
-export const countdownTarget = eventInstant(weddingDayEvents[weddingDayEvents.length - 1]);
+/** The countdown runs to the last function (Marriage). */
+export const countdownTarget = eventInstant(events[events.length - 1]);
 
 /** 20261212T120000Z */
 export const utcStamp = (date: Date) => date.toISOString().replace(/[-:]|\.\d{3}/g, "");

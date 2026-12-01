@@ -14,7 +14,7 @@ function petal(from: number, to: number, halfWidth: number) {
 
 const RINGS = [
   { count: 8, from: 34, to: 84, halfWidth: 19, fill: "var(--gold)", fillOpacity: 0.16 },
-  { count: 16, from: 92, to: 136, halfWidth: 14, fill: "var(--marigold)", fillOpacity: 0.1 },
+  { count: 16, from: 92, to: 136, halfWidth: 14, fill: "var(--blush)", fillOpacity: 0.1 },
   { count: 24, from: 144, to: 186, halfWidth: 12, fill: "var(--gold)", fillOpacity: 0.06 },
 ];
 

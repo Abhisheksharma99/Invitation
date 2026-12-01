@@ -4,25 +4,29 @@ import { Arch } from "@/components/ornaments/Arch";
 import { Diya } from "@/components/ornaments/Diya";
 import { GoldFrame } from "@/components/ornaments/GoldFrame";
 import { JaalBackground } from "@/components/ornaments/JaalBackground";
-import { Kalash } from "@/components/ornaments/Kalash";
+import { FloralCorner } from "@/components/ornaments/FloralCorner";
+import { HangingLantern } from "@/components/ornaments/HangingLantern";
 import { Mandala } from "@/components/ornaments/Mandala";
 import { PetalField } from "@/components/ornaments/PetalField";
-import { Toran } from "@/components/ornaments/Toran";
 
 // Developer page: every Phase 1 building block, for inspection. Not linked from the invitation.
 
 const TOKENS = [
-  ["wine", "bg-wine"],
+  ["paper", "bg-paper"],
   ["gold", "bg-gold"],
-  ["ivory", "bg-ivory"],
-  ["marigold", "bg-marigold"],
-  ["wine-panel", "bg-wine-panel"],
-  ["wine-raised", "bg-wine-raised"],
+  ["ink", "bg-ink"],
+  ["blush", "bg-blush"],
+  ["paper-panel", "bg-paper-panel"],
+  ["paper-raised", "bg-paper-raised"],
   ["brass", "bg-brass"],
-  ["gold-pale", "bg-gold-pale"],
-  ["ember", "bg-ember"],
-  ["saffron", "bg-saffron"],
-  ["ivory-soft", "bg-ivory-soft"],
+  ["gold-deep", "bg-gold-deep"],
+  ["rose", "bg-rose"],
+  ["glow", "bg-glow"],
+  ["ink-soft", "bg-ink-soft"],
+  ["leaf", "bg-leaf"],
+  ["leaf-light", "bg-leaf-light"],
+  ["leaf-deep", "bg-leaf-deep"],
+  ["flame", "bg-flame"],
 ];
 
 const PORTRAITS = [
@@ -53,7 +57,7 @@ function Specimen({ name, note, children }: { name: string; note: string; childr
   return (
     <section className="border-t border-brass/50 py-10">
       <h2 className="text-2xl font-bold text-gold">{name}</h2>
-      <p className="mb-8 max-w-prose text-base text-ivory-soft">{note}</p>
+      <p className="mb-8 max-w-prose text-base text-ink-soft">{note}</p>
       {children}
     </section>
   );
@@ -63,9 +67,9 @@ export default function KitchenSink() {
   return (
     <main className="mx-auto max-w-5xl px-5 pb-24 pt-10">
       <h1 className="text-4xl font-bold">Kitchen sink</h1>
-      <p className="mb-10 text-ivory-soft">Phase 1 building blocks. Reload the page to replay the draw-on.</p>
+      <p className="mb-10 text-ink-soft">Phase 1 building blocks. Reload the page to replay the draw-on.</p>
 
-      <Specimen name="Colour tokens" note="Top row: the four colours of the card. The rest are mixes of those four.">
+      <Specimen name="Colour tokens" note="Paper, gold, leaf green and blush, and tones of them.">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {TOKENS.map(([name, bg]) => (
             <li key={name} className="text-base">
@@ -76,11 +80,11 @@ export default function KitchenSink() {
         </ul>
       </Specimen>
 
-      <Specimen name="Type" note="Great Vibes for names, Cormorant Garamond 500 and 700 for body, Tiro Devanagari Hindi for Devanagari.">
-        <p className="font-script text-7xl leading-tight text-gold-pale">{wedding.couple.line}</p>
-        <p className="mt-4 text-2xl font-bold">{wedding.hosts.names}</p>
-        <p className="max-w-prose text-xl">{wedding.hosts.invitation}</p>
-        <p lang="sa" className="mt-6 font-deva text-2xl text-gold-pale">
+      <Specimen name="Type" note="Cinzel Decorative for names and headings, Cormorant Garamond 500 and 700 for body, Tiro Devanagari Hindi for Devanagari.">
+        <p className="font-display text-5xl leading-tight text-gold-deep">{wedding.couple.line}</p>
+        <p className="mt-4 text-2xl font-bold">{wedding.groom.lineage}</p>
+        <p className="max-w-prose text-xl">{wedding.groom.address}</p>
+        <p lang="sa" className="mt-6 font-deva text-2xl text-gold-deep">
           {wedding.invocation.salutation}
         </p>
         {wedding.invocation.shlok.map((line) => (
@@ -102,7 +106,7 @@ export default function KitchenSink() {
       <Specimen name="Mandala" note="Three petal rings. Left: turning, with the monogram in the centre slot. Right: still, rotated 15 degrees.">
         <div className="flex flex-wrap items-center justify-center gap-10">
           <Mandala turn={90} className="w-72">
-            <span className="font-script text-5xl text-gold-pale">{wedding.monogram}</span>
+            <span className="font-display text-5xl text-gold-deep">{wedding.monogram}</span>
           </Mandala>
           <Mandala rotation={15} className="w-48" />
         </div>
@@ -117,40 +121,37 @@ export default function KitchenSink() {
         </div>
       </Specimen>
 
-      <Specimen name="Toran" note="Marigold garland with swaying bud strings. Four swags (phone) and eight (wide).">
-        <div className="mx-auto max-w-sm">
-          <Toran swags={4} />
+      <Specimen name="HangingLantern" note="Gold lanterns on chains of two lengths. They sway while an ancestor carries data-live.">
+        <div data-live className="flex justify-center gap-16">
+          <HangingLantern drop={60} className="w-14" />
+          <HangingLantern drop={140} className="w-14" />
         </div>
-        <div className="mt-12">
-          <Toran swags={8} />
+      </Specimen>
+
+      <Specimen name="FloralCorner" note="Leaves, jasmine, daisies and pink blossom for the bottom-left corner; mirrored for the right.">
+        <div className="flex items-end justify-between">
+          <FloralCorner className="w-56" />
+          <FloralCorner className="w-56 -scale-x-100" />
         </div>
       </Specimen>
 
       <Specimen name="JaalBackground" note="Faint lattice behind content, fading at the edges.">
-        <div className="relative grid h-72 place-items-center overflow-hidden bg-wine-panel">
+        <div className="relative grid h-72 place-items-center overflow-hidden bg-paper-panel">
           <JaalBackground />
-          <p className="relative text-2xl font-bold">{wedding.goldenMoments.title}</p>
+          <p className="relative text-2xl font-bold">{wedding.functions.title}</p>
         </div>
       </Specimen>
 
       <Specimen name="GoldFrame" note="Double rule with stepped corners around any content.">
         <GoldFrame className="mx-auto max-w-md text-center">
-          <p className="text-base font-bold tracking-[0.3em] text-gold">{wedding.venue.label}</p>
-          <p className="text-3xl font-bold">{wedding.venue.name}</p>
-          <p className="text-xl">{wedding.venue.address}</p>
+          <p className="text-3xl font-bold">{wedding.functions.events[0].name}</p>
+          <p className="text-xl">{wedding.functions.events[0].day}</p>
+          <p className="text-xl">{wedding.functions.events[0].time}</p>
         </GoldFrame>
       </Specimen>
 
-      <Specimen name="Kalash" note="Brass pot, mango leaves, coconut. Shown between two diyas as in the hosts section.">
-        <div className="flex items-end justify-center gap-6">
-          <Diya className="w-14" />
-          <Kalash className="w-36" />
-          <Diya delay={0.8} className="w-14" />
-        </div>
-      </Specimen>
-
       <Specimen name="PetalField" note="One canvas of petals and gold dust. It stops drawing when scrolled off-screen and holds a still frame for reduced motion.">
-        <div className="relative h-96 overflow-hidden bg-wine-panel">
+        <div className="relative h-96 overflow-hidden bg-paper-panel">
           <PetalField petals={18} dust={48} />
         </div>
       </Specimen>

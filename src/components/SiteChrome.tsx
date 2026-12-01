@@ -9,7 +9,7 @@ import { useMotion } from "@/components/motion/MotionProvider";
 import { SparkleTrail } from "@/components/SparkleTrail";
 
 const FLOATING =
-  "grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-gold bg-wine/90 text-gold-pale";
+  "grid h-12 w-12 cursor-pointer place-items-center rounded-full border border-gold bg-paper/90 text-gold-deep";
 
 function MusicToggle() {
   const on = useSyncExternalStore(subscribeToMusic, musicIsOn, () => false);
@@ -25,7 +25,7 @@ function MusicToggle() {
         <path d="M9 17.5V5.5L19 3.5V15.5" />
         <circle cx="6.5" cy="17.5" r="2.5" fill="currentColor" />
         <circle cx="16.5" cy="15.5" r="2.5" fill="currentColor" />
-        {!on && <path d="M3 3L21 21" stroke="var(--marigold)" strokeWidth="2.2" />}
+        {!on && <path d="M3 3L21 21" stroke="var(--blush)" strokeWidth="2.2" />}
       </svg>
     </button>
   );
