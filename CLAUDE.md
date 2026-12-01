@@ -36,10 +36,13 @@ Section 2 of `HANDOVER.md` is the content brief for this branch (the rest of tha
 - Lenis runs from the GSAP ticker in `MotionProvider` and is off for reduced motion and low-end devices. Reach it with `useMotion().getLenis()`; it may be null.
 - Anything that animates on its own pauses while off-screen (lanterns sway only under an ancestor with `data-live`).
 
-## Film, PDF card and link preview
+## The film and the PDF card
 
-- `film/` and `card/` hold the groom's-side film and PDF, kept as files only. Their source is on `main`, not here; they do not show this branch's functions and are not on the website.
-- `src/remotion` here draws only the link-preview card, `public/og.jpg`. Nothing from `src/remotion` may be imported by the site.
+- Both live in `src/remotion` and reuse the site's components and `content/wedding.ts`. Inside it, everything moves by frame number: no GSAP, no CSS animation or transition (the `.film` class switches those off).
+- The film's five scenes follow the website (invocation, the couple, the functions, venue, closing): when a section of the site changes, change the matching scene. The PDF card's four pages (`Card.tsx`) are those scenes in their finished pose.
+- `src/remotion/schedule.ts` holds every line's timing. `npm test` fails if a line is on screen for less than 1 s plus 0.3 s per word, or if the scene lengths change.
+- Soundtrack: `public/audio/film.mp3` (made by `scripts/film-music.py`, the same piece as the groom's-side film). `public/audio/wedding.mp3`, if ever added, is the website's own music.
+- The film and card are files for WhatsApp only (`film/abhishek-weds-shveta.mp4`, `card/abhishek-weds-shveta.pdf`). Nothing from `src/remotion` may be imported by the site.
 
 ## Layout and build
 
@@ -53,4 +56,5 @@ Section 2 of `HANDOVER.md` is the content brief for this branch (the rest of tha
 - `npm run dev`: develop. `/kitchen-sink` shows every building block.
 - `npm run lint`, `npm run typecheck`, `npm test`: run all three before finishing a change.
 - `npm run portraits`: regenerate WebP/AVIF after replacing a PNG in `public/portraits`.
-- `npm run og` writes `public/og.jpg`; `npm run og:studio` previews it.
+- `npm run film:studio` previews the film; `film:render` writes `out/abhishek-weds-shveta.mp4` (the kept copy is in `film/`); `film:og` writes `public/og.jpg`; `npm run card` writes the PDF card to `card/`.
+- `npm run build` empties `out/`, including a rendered film. Render the film after building.

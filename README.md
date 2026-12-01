@@ -39,14 +39,19 @@ Put the guest's name at the end of the address and the opening screen greets the
 The short form needs the rewrite in `vercel.json`. Names may contain letters of any script,
 spaces, dots, apostrophes and hyphens, up to 40 characters.
 
-## Link preview, film and PDF
+## The film and the PDF card
+
+For WhatsApp, not shown on the website: a 60-second film, `film/abhishek-weds-shveta.mp4`,
+and a four-page PDF card, `card/abhishek-weds-shveta.pdf`. Both are drawn from the site's
+own pieces and `content/wedding.ts`.
 
 ```bash
-npm run og            # writes public/og.jpg, the card WhatsApp shows with the link
+npm run film:studio   # preview
+npm run film:render   # writes out/abhishek-weds-shveta.mp4 (run after `npm run build`, which empties out/);
+                      # copy it to film/ to keep it
+npm run card          # writes card/abhishek-weds-shveta.pdf
+npm run film:og       # writes public/og.jpg, the card WhatsApp shows with the link
 ```
-
-`film/` and `card/` hold the groom's-side film and PDF card as files. They are made on
-`main` and do not show this branch's functions.
 
 ## Deploy
 

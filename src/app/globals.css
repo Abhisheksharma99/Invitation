@@ -390,3 +390,13 @@ html[data-gate="skip"] .gate {
     animation: none;
   }
 }
+
+/* ── The film ───────────────────────────────────────────────────────────── */
+
+/* Inside Remotion every movement comes from the frame number, never from CSS time. */
+.film *,
+.film *::before,
+.film *::after {
+  animation: none !important;
+  transition: none !important;
+}
