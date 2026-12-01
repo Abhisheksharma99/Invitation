@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { wedding } from "@content/wedding";
 import { countdownTarget, utcStamp, weddingDayEvents } from "@/lib/events";
 import { useMotion } from "@/components/motion/MotionProvider";
@@ -97,6 +97,28 @@ function ScratchCard() {
       disableForReducedMotion: true,
     });
   };
+
+  // Left alone, the foil lifts by itself a moment after the card is in full view:
+  // a guest who does not know it can be scratched still gets the date.
+  const revealUnprompted = useEffectEvent(() => void reveal());
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let wait: ReturnType<typeof setTimeout>;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher.disconnect();
+        wait = setTimeout(revealUnprompted, 1400);
+      },
+      { threshold: 0.95 },
+    );
+    watcher.observe(canvas);
+    return () => {
+      watcher.disconnect();
+      clearTimeout(wait);
+    };
+  }, []);
 
   const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
@@ -247,7 +269,8 @@ const LINK =
   "rounded-full border border-gold px-5 py-2.5 text-lg font-bold underline-offset-4 hover:underline";
 
 /**
- * Section 6. The couple's line, a gold-foil card to scratch for the date, a countdown to the
+ * Section 6. The couple's line, a gold-foil card over the date (it can be scratched, and lifts by
+ * itself once in view), a countdown to the
  * Departure of Barat, and two ways to put the days in a calendar.
  */
 export function TheDate() {
